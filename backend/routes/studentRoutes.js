@@ -9,7 +9,4 @@ router.post("/" , upload.single("image"), createStudent);
 router.put("/:id" , upload.single("image") ,updateStudent);
 router.delete("/:id" , deleteStudent);
 
-
-
-
 module.exports = router;

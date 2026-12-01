@@ -400,32 +400,32 @@
 //     console.log("server running on 5000");
 // })
 
-require("dotenv").config();
+    require("dotenv").config();
 
-const express = require("express");
-const cors = require("cors");
-const connectDB = require("./config/db");
-const studentRoutes = require("./routes/studentRoutes");
-const authRoutes = require ("./routes/authRoutes");
-const app = express();
+    const express = require("express");
+    const cors = require("cors");
+    const connectDB = require("./config/db");
+    const studentRoutes = require("./routes/studentRoutes");
+    const authRoutes = require ("./routes/authRoutes");
+    const app = express();
 
 
-app.use(cors());
-app.use(express.json());
+    app.use(cors());
+    app.use(express.json());
 
-app.use("/uploads" , express.static("uploads"));
+    app.use("/uploads" , express.static("uploads"));
 
-app.use("/api/students" , studentRoutes);
-app.use("/api/auth" ,authRoutes );
+    app.use("/api/students" , studentRoutes);
+    app.use("/api/auth" ,authRoutes );
 
-const startServer = async () => {
-    await connectDB();
+    const startServer = async () => {
+        await connectDB();
 
-    app.listen(process.env.PORT || 5000 , () => {
-        console.log("server running on port 5000");
-    });
-};
+        app.listen(process.env.PORT || 5000 , () => {
+            console.log("server running on port 5000");
+        });
+    };
 
-startServer();
+    startServer();
 
 

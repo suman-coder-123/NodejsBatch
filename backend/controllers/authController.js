@@ -35,7 +35,12 @@ const registerUser = async (req , res) => {
 
          res.status(201).json({
             success : true,
-            message : "user registration successfully"
+            message : "user registration successfully",
+            user : {
+                id : user._id,
+                name : user.name,
+                email : user.email
+            }
          });
     } catch (error){
         res.status(500).json({
@@ -71,12 +76,13 @@ const loginUser = async (req , res) => {
 
         const token = jwt.sign(
             {
-                id : user_id,
-                role : user.role
+                id : user._id,
+                email : user.email
             },
 
             process.env.JWT_SECRET, {
-                expriesIn : process.env.JWT_SECRET_IN || "1d"
+                expiresIn : process.env.JWT_EXPIRES_IN , 
+                algorithm : "HS256"
             }
         );
 
